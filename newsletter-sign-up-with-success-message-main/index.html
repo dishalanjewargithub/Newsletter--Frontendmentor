@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Newsletter sign-up form with success message</title>
+
+  <style>
+    /* page background */
+    body {
+      background-color: hsl(235, 18%, 26%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    h1 {
+      color: rgb(2, 2, 46);
+      margin-top: 0;
+    }
+
+    .icon {
+      width: 300px;
+      background-image: url(assets/images/icon-list.svg);
+      background-repeat: no-repeat;
+      background-position: left top;
+      padding-left: 30px;
+      margin-bottom: 10px;
+      margin-left: 10px;
+    }
+
+    .email {
+      width: 250px;
+      margin-top: 20px;
+      margin-bottom: 15px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .button {
+      background-color: rgb(2, 2, 46);
+      color: white;
+      width: 300px;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background-color: hsl(4, 100%, 67%);
+    }
+
+    .mainpara {
+      background-color: white;
+      width: 700px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .img {
+      float: right;
+      margin-left: 20px;
+      width: 300px;
+      border-radius: 15px;
+    }
+
+    #error {
+      font-size: 12px;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sign-up form start -->
+  <div class="mainpara">
+    <img class="img" src="assets/images/illustration-sign-up-desktop.svg" alt="sign-up">
+
+    <h1>Stay updated!</h1>
+
+    <p>60,000+ product managers receiving monthly updates on:</p>
+
+    <p class="icon">Product discovery and building what matters</p>
+    <p class="icon">Measuring to ensure updates are a success</p>
+    <p class="icon">And much more!</p>
+
+    Email address<br>
+    <input id="email" type="email" placeholder="email@company.com" class="email"><br>
+    <span id="error"></span><br><br>
+
+    <button class="button" onclick="email()">Subscribe to monthly newsletter</button>
+  </div>
+  <!-- Sign-up form end -->
+
+  <script>
+    function email() {
+      const emailInput = document.getElementById("email");
+      const error = document.getElementById("error");
+
+      if (!emailInput.checkValidity()) {
+        error.textContent = "Enter a valid email";
+        error.style.color = "red";
+        return;
+      } else {
+        window.location.href = "success.html";
+      }
+       
+    }
+  </script>
+
+</body>
+</html>
